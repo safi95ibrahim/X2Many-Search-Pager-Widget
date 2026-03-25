@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="sa_x2many_search_pager.X2ManyEnhanced">
+        <div t-att-class="className">
+            <div class="o_x2m_control_panel d-empty-none mt-1 mb-4">
+                <div class="d-flex w-100 gap-2 align-items-center">
+                    <!-- Buttons section -->
+                    <t t-if="displayControlPanelButtons">
+                        <div class="o_cp_buttons gap-1" role="toolbar" aria-label="Control panel buttons" t-ref="buttons">
+                            <t t-foreach="controls" t-as="control" t-key="control_index">
+                                <button
+                                    t-if="control.type === 'create' and !evalInvisible(control.invisible)"
+                                    type="button"
+                                    class="btn btn-secondary"
+                                    t-att-class="control.class"
+                                    t-on-click.stop.prevent="() => this.onAdd({ context: control.context })"
+                                >
+                                    <t t-esc="control.string"/>
+                                </button>
+                                <ViewButton
+                                    t-if="control.type === 'button' and !evalInvisible(control.invisible)"
+                                    className="`${control.className}`"
+                                    clickParams="control.clickParams"
+                                    icon="control.icon"
+                                    record="props.record.data[props.name]"
+                                    string="control.string"
+                                    title="control.title"
+                                />
+                            </t>
+                        </div>
+                    </t>
+                    
+                    <!-- Odoo SearchBar Component -->
+                    <div t-if="showSearch" class="d-flex gap-1 flex-grow-1 flex-shrink-1" style="max-width: 450px;">
+                        <div class="o_searchview flex-grow-1">
+                            <SearchBar autofocus="false"/>
+                        </div>
+                        <button 
+                            t-if="searchState.query || searchState.domain.length > 0 || searchModelDomain.length > 0"
+                            class="btn btn-sm btn-light border" 
+                            type="button"
+                            t-on-click="clearSearch"
+                            title="Clear all filters"
+                        >
+                            <i class="oi oi-close"/>
+                        </button>
+                    </div>
+
+                    <!-- Pager -->
+                    <div t-if="showPager" class="o_cp_pager ms-auto" role="search">
+                        <Pager t-props="pagerProps"/>
+                    </div>
+                </div>
+            </div>
+            
+            <ListRenderer t-if="props.viewMode === 'list'" t-props="this.rendererProps" />
+            <KanbanRenderer t-elif="props.viewMode" t-props="this.rendererProps" />
+        </div>
+    </t>
+
+</templates>
