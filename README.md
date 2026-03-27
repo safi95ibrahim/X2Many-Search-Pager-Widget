@@ -83,3 +83,18 @@ Safi Ibrahim
 
 ## License
 LGPL-3
+
+---
+
+## 💝 Support Me
+
+If you find this module helpful, consider supporting my work:
+
+### Cryptocurrency (USDT)
+**Binance ID:** `1121621046`  
+**USDT Address:** `0x0863eaf841d80e0b67c5eddba70aa0f51290729b`
+
+### Sham Cash (Syria)
+**E-Wallet ID:** `dae95d40331d60620617b3e74d0b0a16`
+
+Your support helps me continue developing and maintaining open-source Odoo modules. Thank you! 🙏
