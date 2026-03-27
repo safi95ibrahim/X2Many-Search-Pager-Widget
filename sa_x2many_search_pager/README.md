@@ -91,10 +91,14 @@ LGPL-3
 If you find this module helpful, consider supporting my work:
 
 ### Cryptocurrency (USDT)
-**Binance ID:** `1121621046`  
-**USDT Address:** `0x0863eaf841d80e0b67c5eddba70aa0f51290729b`
+**Binance ID:** `1121621046`
 
-### Sham Cash (Syria)
+**USDT Address (BEP20):** `0x0863eaf841d80e0b67c5eddba70aa0f51290729b`  
+**Network:** BSC/BNB Smart Chain
+
+⚠️ **Important:** Only send USDT via BEP20 network
+
+### ShamCash (Syria)
 **E-Wallet ID:** `dae95d40331d60620617b3e74d0b0a16`
 
 Your support helps me continue developing and maintaining open-source Odoo modules. Thank you! 🙏
